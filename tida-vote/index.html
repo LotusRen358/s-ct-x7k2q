@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIDAユニフォーム デザイン いいね投票</title>
+<style>
+:root{--cream:#EEE5D0;--navy:#1D2B4B;--teal:#6EA29A;--or:#EE9B2C}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+header{background:var(--navy);color:var(--cream);padding:24px 16px;text-align:center}
+h1{margin:0;font-size:22px;letter-spacing:.04em}header p{margin:8px 0 0;color:var(--or);font-weight:700;font-size:14px}
+#warn{background:#fff3cd;color:#664d03;padding:8px 16px;text-align:center;font-size:13px;display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--cream);padding:10px 12px;border-bottom:1px solid #0001}
+.top .r1{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;max-width:1200px;margin:0 auto 8px;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;max-width:1200px;margin:0 auto;padding-bottom:2px}
+.chip,.sb{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:5px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.chip.on,.sb.on{background:var(--navy);color:var(--cream)}
+#rank{max-width:1200px;margin:12px auto 0;padding:0 12px}
+#rank h2{font-size:15px;margin:0 0 6px}
+#rk{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.rk{flex:0 0 120px;background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 1px 4px #0002;font-size:12px;text-align:center}
+.rk img{width:100%;height:110px;object-fit:cover;display:block}
+main{max-width:1200px;margin:12px auto 40px;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gh{grid-column:1/-1;font-weight:700;font-size:16px;margin-top:10px;border-left:6px solid var(--or);padding-left:8px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column}
+.card .im{aspect-ratio:4/3;background:#f4efe3;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.card img{max-width:100%;max-height:100%;object-fit:contain}
+.body{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.t{font-weight:700;font-size:14px}.d{font-size:12px;line-height:1.5;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.like{border:2px solid var(--or);background:#fff;color:var(--or);border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.like.on{background:var(--or);color:#fff}
+.cnt{font-size:20px;font-weight:700}.cnt small{font-size:11px;font-weight:400}
+a{color:var(--teal);font-size:12px}
+#zoom{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;gap:10px;padding:10px}
+#zoom img{max-width:96vw;max-height:80vh;object-fit:contain;background:#fff}
+#zoom .zt{color:#fff;font-size:14px;text-align:center}
+#zoom .like{background:#fff}#zoom .like.on{background:var(--or)}
+</style></head><body>
+<header><h1>TIDA UNIFORM ― デザイン いいね投票</h1><p>気に入ったデザインに「♡」を押してください（何案でもOK／もう一度押すと取り消し）</p></header>
+<div id="warn"></div>
+<div class="top"><div class="r1"><div id="stat">読み込み中…</div><div><button class="sb on" id="s0">番号順</button> <button class="sb" id="s1">いいね順</button></div></div><div class="chips" id="chips"></div></div>
+<section id="rank"><h2>🏆 いいねランキング TOP10（リアルタイム）</h2><div id="rk"></div></section>
+<main id="grid"></main>
+<div id="zoom"><div class="zt" id="zt"></div><img alt=""><div id="zb"></div></div>
+<script src="config.js"></script>
+<script>
+const DATA={"groups": [["A", "太陽・椰子・シーサー", 1, 10], ["B", "エンブレム・バッジ・線画", 11, 20], ["C", "TIDAの文字が主役", 21, 26], ["D", "太陽ロゴ・渦巻きの太陽", 27, 36], ["E", "笑顔の太陽キャラクター", 37, 44], ["F", "太陽・夕日のグラフィック", 45, 50], ["G", "椰子・植物・生きもの", 51, 56], ["H", "旅・乗り物", 57, 67], ["I", "人物イラスト", 68, 75], ["J", "手描き・アーチ文字", 76, 79], ["K", "波・島・バン", 80, 82], ["L", "融合案（09＋10）", 83, 83], ["M", "Canva生成：旅パーツ入り（背中のみ）", 84, 93], ["N", "Canva生成：表と裏セット", 94, 103], ["O", "最新：旅×ユニフォーム 表裏セット", 104, 114]], "items": [{"n": 1, "g": "A", "t": "SAND／半円の太陽とシーサー", "d": "サンドベージュ地にテラコッタ1色。半円の太陽とシーサーのシルエット。", "img": "img/001.jpg"}, {"n": 2, "g": "A", "t": "NAVY／椰子と水平線", "d": "ネイビー地にクリームの細線。椰子の木と水平線。", "img": "img/002.jpg"}, {"n": 3, "g": "A", "t": "OLIVE／サークルロゴ", "d": "オリーブ地にボーンホワイト。円形に太陽と椰子。", "img": "img/003.jpg"}, {"n": 4, "g": "A", "t": "BONE／ツインシーサー", "d": "ボーンホワイト地。向かい合う2体のシーサーのシルエット。", "img": "img/004.jpg"}, {"n": 5, "g": "A", "t": "TERRACOTTA／アーチ文字", "d": "テラコッタ地にクリーム。弧を描く文字と小さなシーサー。", "img": "img/005.jpg"}, {"n": 6, "g": "A", "t": "SMOKY TEAL／胸元ワンポイント", "d": "背面は無地。左胸に小さなマークのみ。", "img": "img/006.jpg"}, {"n": 7, "g": "A", "t": "ワンポイント／背中上部", "d": "クリーム地。背中の上部中央に小さなロゴのみ。", "img": "img/007.jpg"}, {"n": 8, "g": "A", "t": "SAND／写真風", "d": "案1のデザインを実際のTシャツ写真風に表現。", "img": "img/008.jpg"}, {"n": 9, "g": "A", "t": "NAVY／写真風", "d": "案2のデザインを実際のTシャツ写真風に表現。", "img": "img/009.jpg"}, {"n": 10, "g": "A", "t": "BONE／写真風", "d": "案4のデザインを実際のTシャツ写真風に表現。", "img": "img/010.jpg"}, {"n": 11, "g": "B", "t": "CREST／紋章", "d": "ネイビーの紋章型。FIT TO TRAVEL／REHAB STUDIO。", "img": "img/011.jpg"}, {"n": 12, "g": "B", "t": "MONOLINE／椰子と太陽の線画", "d": "セージグリーン地に深緑の線。椰子と太陽。", "img": "img/012.jpg"}, {"n": 13, "g": "B", "t": "BADGE／スチールブルー", "d": "スチールブルー地。円形バッジ。", "img": "img/013.jpg"}, {"n": 14, "g": "B", "t": "SUN BADGE／サングラスの太陽", "d": "ティール地にクリームのワッペン。サングラスの太陽。", "img": "img/014.jpg"}, {"n": 15, "g": "B", "t": "サンクラブ・エンブレム", "d": "円形に椰子と夕日（横縞）。ネイビー地／白地の2色。", "img": "img/015.jpg"}, {"n": 16, "g": "B", "t": "モノライン・パーム", "d": "細線の椰子と太陽の円。セージ地／サンド地の2色。", "img": "img/016.jpg"}, {"n": 17, "g": "B", "t": "ハイウェイ・バッジ", "d": "道路標識型のバッジに椰子と夕日。セージグリーン地。", "img": "img/017.jpg"}, {"n": 18, "g": "B", "t": "MORE YEARS 円形バッジ", "d": "円形に英語コピー・渦巻きの太陽・波・EST. 2008。", "img": "img/018.jpg"}, {"n": 19, "g": "B", "t": "ライトハウス", "d": "灯台と放射状の光。サーモン×ネイビー。", "img": "img/019.jpg"}, {"n": 20, "g": "B", "t": "コンパス", "d": "羅針盤のマーク。ネイビー地にクリームとオレンジ。", "img": "img/020.jpg"}, {"n": 21, "g": "C", "t": "WORDMARK／サンセット", "d": "オフホワイト地。サンセット色のストライプ入りTIDA。", "img": "img/021.jpg"}, {"n": 22, "g": "C", "t": "WORDMARK／ネイビー", "d": "ネイビー地。TIDAの文字を大きく配置。", "img": "img/022.jpg"}, {"n": 23, "g": "C", "t": "STANDARD／ティール", "d": "ティール地。太陽・TIDA・波の標準配置。", "img": "img/023.jpg"}, {"n": 24, "g": "C", "t": "パーム・タイポ", "d": "ネイビー地。TIDAのIが椰子の木。", "img": "img/024.jpg"}, {"n": 25, "g": "C", "t": "ワードマークと波線", "d": "ネイビー地。TIDAの文字と金色の波線。", "img": "img/025.jpg"}, {"n": 26, "g": "C", "t": "太陽・TIDA・波", "d": "ティール地。渦巻きの太陽、TIDA、白い波線。", "img": "img/026.jpg"}, {"n": 27, "g": "D", "t": "CLASSIC／クリーム", "d": "笑顔の太陽ロゴ＋波線＋FIT TO TRAVEL。", "img": "img/027.jpg"}, {"n": 28, "g": "D", "t": "NAVY／アーチ文字", "d": "ネイビー地。笑顔の太陽ロゴとアーチ文字。", "img": "img/028.jpg"}, {"n": 29, "g": "D", "t": "BADGE／ティール", "d": "ティール地。クリームの円形バッジ内に太陽ロゴ。", "img": "img/029.jpg"}, {"n": 30, "g": "D", "t": "SUNSET／ストライプ", "d": "笑顔の太陽ロゴの下にサンセット色のストライプ。", "img": "img/030.jpg"}, {"n": 31, "g": "D", "t": "SUNNY／オレンジ", "d": "オレンジ地。クリームのパッチ内に太陽ロゴ。", "img": "img/031.jpg"}, {"n": 32, "g": "D", "t": "COAST／3色の波", "d": "白地。笑顔の太陽ロゴと3色の波。", "img": "img/032.jpg"}, {"n": 33, "g": "D", "t": "アーチ文字と渦巻き太陽", "d": "クリーム地。FIT TO TRAVELのアーチ文字と渦巻きの太陽。", "img": "img/033.jpg"}, {"n": 34, "g": "D", "t": "ビッグサン", "d": "オレンジ地。大きなネイビーの渦巻き太陽。", "img": "img/034.jpg"}, {"n": 35, "g": "D", "t": "ツートーン", "d": "上ティール／下クリームの切り替え。太陽とTIDA。", "img": "img/035.jpg"}, {"n": 36, "g": "D", "t": "放射状の光線", "d": "ネイビー地。背中いっぱいにオレンジとクリームの光線。", "img": "img/036.jpg"}, {"n": 37, "g": "E", "t": "SMILE SUN／クリーム", "d": "クリーム地。笑顔の太陽と波線。", "img": "img/037.jpg"}, {"n": 38, "g": "E", "t": "COOL SUN／オレンジ", "d": "オレンジ地。サングラスの太陽。", "img": "img/038.jpg"}, {"n": 39, "g": "E", "t": "サングラス・サン", "d": "水色地。サングラスの太陽とネイビーのTIDA。", "img": "img/039.jpg"}, {"n": 40, "g": "E", "t": "スマイリー・サン", "d": "バターイエロー地。サングラスの太陽。ブラウンの文字。", "img": "img/040.jpg"}, {"n": 41, "g": "E", "t": "PALM SUNSET／ネイビー", "d": "ネイビー地。夕日・椰子・ストライプ。", "img": "img/041.jpg"}, {"n": 42, "g": "E", "t": "TWO PALMS／アイボリー", "d": "アイボリー地。椰子2本と太陽。", "img": "img/042.jpg"}, {"n": 43, "g": "E", "t": "ROAD TRIP／白", "d": "白地。太陽に向かう道と椰子。", "img": "img/043.jpg"}, {"n": 44, "g": "E", "t": "BIG SUN／オレンジ", "d": "オレンジ地。大きな太陽マーク。", "img": "img/044.jpg"}, {"n": 45, "g": "F", "t": "サンバースト／ティール×オレンジ", "d": "サンドベージュ地。円形に椰子と放射状の太陽。FIT TO TRAVEL。", "img": "img/045.jpg"}, {"n": 46, "g": "F", "t": "サンバースト＋英語コピー", "d": "FIT TO TRAVEL／TIDA／REHAB STUDIO・EST. 2008。", "img": "img/046.jpg"}, {"n": 47, "g": "F", "t": "アーチ・サン", "d": "サンド地。テラコッタのアーチと横縞の太陽。", "img": "img/047.jpg"}, {"n": 48, "g": "F", "t": "ゴールドのサンバースト", "d": "深緑地。ゴールドの光線とクリームのTIDA。", "img": "img/048.jpg"}, {"n": 49, "g": "F", "t": "レインボー・アーチ", "d": "チャコール地。サンセット色の半円。", "img": "img/049.jpg"}, {"n": 50, "g": "F", "t": "サンセット・ストライプ", "d": "横縞の半円。黄〜紫のグラデーション。クリーム地／チャコール地。", "img": "img/050.jpg"}, {"n": 51, "g": "G", "t": "ツイン・パーム", "d": "ネイビー地。オレンジの夕日と椰子2本。", "img": "img/051.jpg"}, {"n": 52, "g": "G", "t": "パーム・リーフ", "d": "クリーム地。大きな椰子の葉1枚。ティール。", "img": "img/052.jpg"}, {"n": 53, "g": "G", "t": "ハイビスカス", "d": "ピンク地。ハイビスカスの線画。", "img": "img/053.jpg"}, {"n": 54, "g": "G", "t": "サボテン", "d": "テラコッタ地。アーチ窓の中にサボテンと砂丘。", "img": "img/054.jpg"}, {"n": 55, "g": "G", "t": "ドルフィン", "d": "ミント地。2頭のイルカが円を描く。ティール。", "img": "img/055.jpg"}, {"n": 56, "g": "G", "t": "シーガル", "d": "オフホワイト地。カモメと横縞の半円。ネイビー。", "img": "img/056.jpg"}, {"n": 57, "g": "H", "t": "ウォーク・ロード", "d": "オフホワイト地。夕日へ続く道と靴。", "img": "img/057.jpg"}, {"n": 58, "g": "H", "t": "ウォーク・ロード＋英語コピー", "d": "靴のキャラクターと道。FIT TO TRAVEL。", "img": "img/058.jpg"}, {"n": 59, "g": "H", "t": "ウォーキング・スニーカー", "d": "オフホワイト地。夕日へ続く道を歩く靴。", "img": "img/059.jpg"}, {"n": 60, "g": "H", "t": "フットプリント", "d": "サンド地。足跡の道と横縞の半円。", "img": "img/060.jpg"}, {"n": 61, "g": "H", "t": "トリップバン", "d": "ミント地。小さなバンと椰子。", "img": "img/061.jpg"}, {"n": 62, "g": "H", "t": "トリップバン＋英語コピー", "d": "荷物を載せたバンと夕日。FIT TO TRAVEL。", "img": "img/062.jpg"}, {"n": 63, "g": "H", "t": "キャンパーバン", "d": "ミント地。バンと夕日。屋根にサーフボード付き。", "img": "img/063.jpg"}, {"n": 64, "g": "H", "t": "トラベル・スーツケース", "d": "黄色地。スーツケースに椰子の絵柄と太陽のステッカー。", "img": "img/064.jpg"}, {"n": 65, "g": "H", "t": "ヴィンテージ・コンバーチブル", "d": "セージ地。椰子並木を走るオープンカー。", "img": "img/065.jpg"}, {"n": 66, "g": "H", "t": "ペーパープレーン", "d": "水色地。紙飛行機と月。ネイビー。", "img": "img/066.jpg"}, {"n": 67, "g": "H", "t": "ビーチクルーザー", "d": "黄色地。自転車と花かご。", "img": "img/067.jpg"}, {"n": 68, "g": "I", "t": "ストレッチ", "d": "クリーム地。椰子の下で伸びをする女性のイラスト。", "img": "img/068.jpg"}, {"n": 69, "g": "I", "t": "サンライズ・ヨガ", "d": "ブルー地。朝日とヨガのポーズの女性。", "img": "img/069.jpg"}, {"n": 70, "g": "I", "t": "ステッキ・ウォーク", "d": "ブルー地。杖を持って歩く男性と太陽。", "img": "img/070.jpg"}, {"n": 71, "g": "I", "t": "スーツケース", "d": "ティール地。スーツケースを引いて歩く男性。", "img": "img/071.jpg"}, {"n": 72, "g": "I", "t": "キャンパーバン（人物）", "d": "オレンジ地。窓から手を振る人たちを乗せたバン。", "img": "img/072.jpg"}, {"n": 73, "g": "I", "t": "バルーン", "d": "ネイビー地。気球に乗る3人。", "img": "img/073.jpg"}, {"n": 74, "g": "I", "t": "ピクニック", "d": "クリーム地。椰子の下で食事をする4人。", "img": "img/074.jpg"}, {"n": 75, "g": "I", "t": "ビーチクルーザー（人物）", "d": "ティール地。自転車に乗る女性。", "img": "img/075.jpg"}, {"n": 76, "g": "J", "t": "手描き／サーフィンの男の子", "d": "水色地。サーフボードに乗る男の子と同心円。日本語のアーチ文字。", "img": "img/076.jpg"}, {"n": 77, "g": "J", "t": "手描き／椰子と太陽", "d": "クリーム地。椰子と太陽、男の子。日本語のアーチ文字。", "img": "img/077.jpg"}, {"n": 78, "g": "J", "t": "手描き／バンと夕日", "d": "ミント地。バンと夕日（屋根にサーフボード）。日本語のアーチ文字。", "img": "img/078.jpg"}, {"n": 79, "g": "J", "t": "ARCH／クリーム", "d": "クリーム地。アーチ文字、渦巻きの太陽、TIDA、波線。", "img": "img/079.jpg"}, {"n": 80, "g": "K", "t": "ウェーブ・エンブレム", "d": "水色地。笑顔の太陽と大きな波の円形エンブレム。", "img": "img/080.jpg"}, {"n": 81, "g": "K", "t": "アイランド・パーム", "d": "サンド地。オレンジの夕日と椰子の島。", "img": "img/081.jpg"}, {"n": 82, "g": "K", "t": "バンと夕日", "d": "ミント地。バンと夕日。屋根にサーフボード付き。", "img": "img/082.jpg"}, {"n": 83, "g": "L", "t": "MIX 09+10／ツインシーサー＋椰子と太陽", "d": "案09と10を融合。アーチ文字・椰子・半円の太陽・ツインシーサー・波を1枚に。", "img": "img/083.jpg"}, {"n": 84, "g": "M", "t": "旅コンセプト 背面案1", "d": "クリーム地。円形エンブレムにシーサー・太陽・椰子・気球・船。", "img": "img/084.jpg", "link": "https://www.canva.com/M/MAHb5P0VVck"}, {"n": 85, "g": "M", "t": "旅コンセプト 背面案2", "d": "ネイビー地。ツインシーサーが椰子と朝日を挟む。飛行機・気球・船は小さく。", "img": "img/085.jpg", "link": "https://www.canva.com/M/MAHb5ApAt2M"}, {"n": 86, "g": "M", "t": "旅コンセプト 背面案3", "d": "サンド地。大きな TIDA と夕日、シーサー・椰子・飛行機・気球。", "img": "img/086.jpg", "link": "https://www.canva.com/M/MAHb5HEsYB8"}, {"n": 87, "g": "M", "t": "旅コンセプト 背面案4", "d": "白地。背中の中央に縦一列で旅アイコンを並べた最小構成。", "img": "img/087.jpg", "link": "https://www.canva.com/M/MAHb5JzOqKs"}, {"n": 88, "g": "M", "t": "旅コンセプト 背面案5", "d": "ティール地。海辺のシーサーと旅の風景をクリーム線画で。", "img": "img/088.jpg", "link": "https://www.canva.com/M/MAHb5GVlrlA"}, {"n": 89, "g": "M", "t": "旅コンセプト 背面案6", "d": "クリーム地。旅のスタンプ風バッジを3×3で並べる。", "img": "img/089.jpg", "link": "https://www.canva.com/M/MAHb5BbueMY"}, {"n": 90, "g": "M", "t": "旅コンセプト 背面案7", "d": "スチールブルー地。シーサーの盾エンブレムに飛行機・新幹線・気球・船。", "img": "img/090.jpg", "link": "https://www.canva.com/M/MAHb5MWTt9o"}, {"n": 91, "g": "M", "t": "旅コンセプト 背面案8", "d": "クリーム地。大きな TIDA の文字に椰子・船・飛行機・気球を重ねる。", "img": "img/091.jpg", "link": "https://www.canva.com/M/MAHb5I6eS3c"}, {"n": 92, "g": "M", "t": "旅コンセプト 背面案9", "d": "オレンジ地。道が続くように旅アイコンをつなぐ線画。", "img": "img/092.jpg", "link": "https://www.canva.com/M/MAHb5PiK0dY"}, {"n": 93, "g": "M", "t": "旅コンセプト 背面案10", "d": "クリーム地。水平線に沿って旅の風景を横一列に並べる。", "img": "img/093.jpg", "link": "https://www.canva.com/M/MAHb5GPNy9g"}, {"n": 94, "g": "N", "t": "表＋裏セット案1", "d": "クリーム地。表は小さなマーク、裏はシーサーと太陽に旅アイコンの列。", "img": "img/094.jpg", "link": "https://www.canva.com/M/MAHb5amN1zA"}, {"n": 95, "g": "N", "t": "表＋裏セット案2", "d": "ネイビー地。裏は椰子・太陽・波を白線で。表は小さなワンポイント。", "img": "img/095.jpg", "link": "https://www.canva.com/M/MAHb5QJuIDM"}, {"n": 96, "g": "N", "t": "表＋裏セット案3", "d": "サンド地。裏は大きな TIDA に波と船。表は太陽のワンポイント。", "img": "img/096.jpg", "link": "https://www.canva.com/M/MAHb5YkhBvM"}, {"n": 97, "g": "N", "t": "表＋裏セット案4", "d": "（裏面メイン）旅アイコンと TIDA を整理した案。", "img": "img/097.jpg", "link": "https://www.canva.com/M/MAHb5Tz7VTg"}, {"n": 98, "g": "N", "t": "表＋裏セット案5", "d": "（表・裏）アイコンと文字を絞った案。", "img": "img/098.jpg", "link": "https://www.canva.com/M/MAHb5Tg9LtM"}, {"n": 99, "g": "N", "t": "表＋裏セット案6", "d": "（表・裏）線と塗りを統一した旅モチーフ案。", "img": "img/099.jpg", "link": "https://www.canva.com/M/MAHb5U7raHI"}, {"n": 100, "g": "N", "t": "表＋裏セット案7", "d": "スチールブルー地。表は小さなシーサー、裏はシーサーの盾エンブレム。", "img": "img/100.jpg", "link": "https://www.canva.com/M/MAHb5eH_6iE"}, {"n": 101, "g": "N", "t": "表＋裏セット案8", "d": "クリーム地。裏は青の大きな TIDA と旅アイコンの横一列。", "img": "img/101.jpg", "link": "https://www.canva.com/M/MAHb5VojZuw"}, {"n": 102, "g": "N", "t": "表＋裏セット案9", "d": "オレンジ地。裏は道がつながる旅アイコンの線画。", "img": "img/102.jpg", "link": "https://www.canva.com/M/MAHb5b7iPBI"}, {"n": 103, "g": "N", "t": "表＋裏セット案10", "d": "クリーム地。裏は夕日と椰子の水平線。", "img": "img/103.jpg", "link": "https://www.canva.com/M/MAHb5RZ9bGs"}, {"n": 104, "g": "O", "t": "最新案1", "d": "クリーム地。紺のシーサー一対と橙の太陽を中央に。", "img": "img/104.jpg", "link": "https://www.canva.com/M/MAHb6SRtMss"}, {"n": 105, "g": "O", "t": "最新案2", "d": "ネイビー地。椰子2本・太陽・波を白線で。", "img": "img/105.jpg", "link": "https://www.canva.com/M/MAHb6bpt4D0"}, {"n": 106, "g": "O", "t": "最新案3", "d": "サンド地。シーサー・太陽・椰子・気球を青と橙で。", "img": "img/106.jpg", "link": "https://www.canva.com/M/MAHb6RP87Wc"}, {"n": 107, "g": "O", "t": "最新案4", "d": "クリーム地。円形バッジに波と太陽、周囲に飛行機・新幹線・船。", "img": "img/107.jpg", "link": "https://www.canva.com/M/MAHb6UXMfEc"}, {"n": 108, "g": "O", "t": "最新案5", "d": "ネイビー地。コンパス状の円環に8モチーフを細線で。", "img": "img/108.jpg", "link": "https://www.canva.com/M/MAHb6bvbw6E"}, {"n": 109, "g": "O", "t": "最新案6", "d": "ホワイト地。シーサーのエンブレムを主役に小アイコン。", "img": "img/109.jpg", "link": "https://www.canva.com/M/MAHb6UdJgeQ"}, {"n": 110, "g": "O", "t": "最新案7", "d": "クリーム地。大きなTIDAロゴと旅アイコンの横一列。", "img": "img/110.jpg", "link": "https://www.canva.com/M/MAHb6XHlVO0"}, {"n": 111, "g": "O", "t": "最新案8", "d": "ティール地。太陽光線の下に気球・飛行機・船・建物。", "img": "img/111.jpg", "link": "https://www.canva.com/M/MAHb6WQESJo"}, {"n": 112, "g": "O", "t": "最新案9", "d": "ネイビー地。大きなTIDA文字の下に旅アイコン。", "img": "img/112.jpg", "link": "https://www.canva.com/M/MAHb6Zz2KbY"}, {"n": 113, "g": "O", "t": "最新案10", "d": "クリーム地。FIT TO TRAVELを大きく、アイコン群。", "img": "img/113.jpg", "link": "https://www.canva.com/M/MAHb6ecPD-w"}, {"n": 114, "g": "O", "t": "最新案11", "d": "オレンジ地。旅アイコンを渦巻き状に配置した線画。", "img": "img/114.jpg", "link": "https://www.canva.com/M/MAHb6Ua6jnY"}]};
+const API=(window.VOTE_API||"").trim();
+let counts={},voters=0,sortMode=0,flt="ALL",mine=new Set(),cur=null;
+let vid=null;try{vid=localStorage.getItem("tida_vid");if(!vid){vid="v"+Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("tida_vid",vid)}
+ const m=localStorage.getItem("tida_mine");if(m)mine=new Set(JSON.parse(m))}catch(e){vid=vid||"v"+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+const $=id=>document.getElementById(id);
+const byN={};DATA.items.forEach(i=>byN[i.n]=i);
+const gname={};DATA.groups.forEach(g=>gname[g[0]]=g);
+function saveMine(){try{localStorage.setItem("tida_mine",JSON.stringify([...mine]))}catch(e){}}
+function pad(n){return String(n).padStart(3,"0")}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function likeBtn(n){const b=mk("button","like"+(mine.has(n)?" on":""),mine.has(n)?"♥ いいね済み":"♡ いいね");b.onclick=e=>{e.stopPropagation();toggle(n)};return b}
+function render(){
+  $("warn").style.display=API?"none":"block";
+  if(!API)$("warn").textContent="集計サーバー未設定のため、いいねはこの端末内のみ（他の人には反映されません）。config.js にURLを設定してください。";
+  const g=$("grid");g.textContent="";
+  let list=DATA.items.filter(i=>flt==="ALL"||i.g===flt);
+  if(sortMode===1)list=list.slice().sort((a,b)=>(counts[b.n]||0)-(counts[a.n]||0)||a.n-b.n);
+  let last=null;
+  for(const it of list){
+    if(sortMode===0&&it.g!==last){last=it.g;const gr=gname[it.g];g.appendChild(mk("div","gh",gr[0]+"　"+gr[1]+"（"+gr[2]+(gr[3]!==gr[2]?"–"+gr[3]:"")+"）"))}
+    const c=mk("div","card"),w=mk("div","im"),im=document.createElement("img");im.src=it.img;im.loading="lazy";im.alt="No."+it.n;w.appendChild(im);w.onclick=()=>openZ(it.n);
+    const b=mk("div","body");b.appendChild(mk("div","t","No."+pad(it.n).slice(1)+"　"+it.t));b.appendChild(mk("div","d",it.d));
+    const r=mk("div","row");r.appendChild(likeBtn(it.n));const ct=mk("div","cnt",String(counts[it.n]||0));ct.appendChild(mk("small","","いいね"));r.appendChild(ct);b.appendChild(r);
+    if(it.link){const a=mk("a",null,"原寸を開く（Canva）");a.href=it.link;a.target="_blank";a.rel="noopener";b.appendChild(a)}
+    c.append(w,b);g.appendChild(c)}
+  const tot=Object.values(counts).reduce((x,y)=>x+y,0);
+  $("stat").textContent="投票者 "+voters+" 人／合計 "+tot+" いいね"+(API?"（自動更新）":"");
+  const rk=$("rk");rk.textContent="";
+  const top=DATA.items.filter(i=>counts[i.n]).sort((a,b)=>counts[b.n]-counts[a.n]||a.n-b.n).slice(0,10);
+  if(!top.length)rk.appendChild(mk("div",null,"まだ「いいね」がありません"));
+  top.forEach((it,i)=>{const d=mk("div","rk");const im=document.createElement("img");im.src=it.img;im.loading="lazy";d.appendChild(im);d.appendChild(mk("div",null,(i+1)+"位 No."+it.n+"　♥"+counts[it.n]));d.onclick=()=>openZ(it.n);rk.appendChild(d)});
+  if(cur!=null)paintZ();
+}
+function openZ(n){cur=n;$("zoom").style.display="flex";paintZ()}
+function paintZ(){const it=byN[cur];$("zt").textContent="No."+it.n+"　"+it.t+"　（♥"+(counts[cur]||0)+"）";$("zoom").querySelector("img").src=it.img;const zb=$("zb");zb.textContent="";zb.appendChild(likeBtn(cur))}
+$("zoom").onclick=e=>{if(e.target.closest("button"))return;cur=null;$("zoom").style.display="none"};
+$("s0").onclick=()=>{sortMode=0;$("s0").className="sb on";$("s1").className="sb";render()};
+$("s1").onclick=()=>{sortMode=1;$("s1").className="sb on";$("s0").className="sb";render()};
+(function(){const c=$("chips");const add=(k,t)=>{const b=mk("button","chip"+(k===flt?" on":""),t);b.onclick=()=>{flt=k;[...c.children].forEach(x=>x.className="chip");b.className="chip on";render()};c.appendChild(b)};
+ add("ALL","すべて（"+DATA.items.length+"）");DATA.groups.forEach(g=>add(g[0],g[0]+" "+g[1]))})();
+async function pull(){
+  if(!API)return;
+  try{const r=await fetch(API+(API.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();counts=j.counts||{};voters=j.voters||0;
+    // keep own picks consistent with server view isn't available; trust local
+    render()}catch(e){$("stat").textContent="集計の読み込みに失敗しました（自動で再試行します）"}
+}
+let pending=false;
+async function push(){
+  if(!API)return;
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({voter:vid,picks:[...mine].sort((a,b)=>a-b)})});const j=await r.json();counts=j.counts||counts;voters=j.voters||voters;render()}
+  catch(e){$("stat").textContent="送信に失敗しました。通信状況をご確認のうえ、もう一度押してください。"}
+}
+function toggle(n){
+  const had=mine.has(n);had?mine.delete(n):mine.add(n);saveMine();
+  counts[n]=Math.max(0,(counts[n]||0)+(had?-1:1));
+  if(!API){voters=mine.size?1:0}
+  render();push();
+}
+if(!API){mine.forEach(n=>counts[n]=1);voters=mine.size?1:0}
+render();pull();
+setInterval(()=>{if(!document.hidden)pull()},4000);
+</script></body></html>
